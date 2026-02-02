@@ -2,6 +2,7 @@ package com.example.products.controller;
 
 import com.example.products.model.ProductModel;
 import com.example.products.service.ProductService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -14,7 +15,7 @@ public class ProductController {
     }
     // Create
     @PostMapping("/add-Product")
-    public ProductModel addProduct(@RequestBody ProductModel product){
+    public ProductModel addProduct(@Valid @RequestBody ProductModel product){
         return service.addProduct(product);
     }
     // display product
